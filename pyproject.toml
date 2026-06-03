@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "terramap"
+version = "0.3.0"
+description = "Strategy-game-style 3D data visualization on topographical maps"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+dependencies = []
+
+[project.optional-dependencies]
+hexbin = ["h3>=4"]
+prepare = ["rasterio", "geopandas", "Pillow", "numpy", "requests"]
+all = ["h3>=4", "rasterio", "geopandas", "Pillow", "numpy", "requests"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["terramap*"]
+
+[tool.setuptools.package-data]
+terramap = ["js/*.js", "js/vendor/*.js", "html/*.html", "data/*.json"]

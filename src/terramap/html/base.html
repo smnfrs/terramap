@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{TITLE}}</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { overflow:hidden; font-family: 'JetBrains Mono','Fira Code','SF Mono',monospace; }
+  #container { width:{{WIDTH}}; height:{{HEIGHT}}; position:relative; display:flex; flex-direction:column; }
+  #canvas-wrap { flex:1; width:100%; position:relative; }
+  #overlay-title { position:absolute; top:20px; left:24px; pointer-events:none; z-index:10; }
+  #overlay-title .sub { font-size:11px; letter-spacing:4px; text-transform:uppercase; opacity:0.5; margin-bottom:4px; }
+  #overlay-title .main { font-size:22px; font-weight:700; letter-spacing:1px; }
+  #legend {
+    position:absolute; bottom:20px; left:24px;
+    border-radius:6px; padding:14px 18px; font-size:11px;
+    backdrop-filter:blur(8px); z-index:10; max-height:60vh; overflow-y:auto;
+  }
+  #legend .section-label { margin-bottom:6px; margin-top:8px; font-size:10px; letter-spacing:2px; text-transform:uppercase; opacity:0.6; }
+  #legend .section-label:first-child { margin-top:0; }
+  #legend .item { display:flex; align-items:center; gap:8px; margin-bottom:4px; }
+  #legend .swatch { width:10px; height:10px; border-radius:2px; flex-shrink:0; }
+  #legend .filter-item {
+    display:flex; align-items:center; gap:8px; margin-bottom:4px; cursor:pointer;
+    user-select:none; opacity:1; transition:opacity 0.2s;
+  }
+  #legend .filter-item:has(input:not(:checked)) { opacity:0.4; }
+  #legend .filter-item input { width:12px; height:12px; cursor:pointer; accent-color:#4ecdc4; }
+  #controls-hint {
+    position:absolute; bottom:20px; right:24px; font-size:10px; text-align:right;
+    pointer-events:none; opacity:0.5; z-index:10;
+  }
+  #tooltip {
+    position:fixed; border-radius:4px; padding:8px 12px; font-size:12px;
+    white-space:pre-line; pointer-events:none; backdrop-filter:blur(8px);
+    z-index:100; display:none;
+  }
+
+  /* Timeline bar */
+  #timeline {
+    display:none; /* shown by Timeline.init() if timestamps exist */
+    align-items:center; gap:12px; padding:10px 20px;
+    font-size:12px; z-index:20; flex-shrink:0;
+  }
+  #timeline button {
+    background:none; border:1px solid rgba(255,255,255,0.2); color:inherit;
+    border-radius:4px; padding:4px 10px; cursor:pointer; font-family:inherit; font-size:14px;
+  }
+  #timeline button:hover { background:rgba(255,255,255,0.1); }
+  #tl-slider {
+    flex:1; height:4px; -webkit-appearance:none; appearance:none;
+    background:rgba(255,255,255,0.15); border-radius:2px; outline:none; cursor:pointer;
+  }
+  #tl-slider::-webkit-slider-thumb {
+    -webkit-appearance:none; width:14px; height:14px; border-radius:50%;
+    background:#4ecdc4; cursor:pointer;
+  }
+  #tl-slider::-moz-range-thumb {
+    width:14px; height:14px; border-radius:50%; background:#4ecdc4;
+    border:none; cursor:pointer;
+  }
+  #tl-label { min-width:100px; text-align:center; font-variant-numeric:tabular-nums; }
+  #tl-speed { min-width:40px; text-align:center; }
+</style>
+</head>
+<body>
+<div id="container">
+  <div id="canvas-wrap">
+    <div id="overlay-title">
+      <div class="sub"></div>
+      <div class="main"></div>
+    </div>
+    <div id="legend"></div>
+    <div id="controls-hint">
+      Drag to orbit · Right-drag or WASD/arrows to pan<br>Scroll to zoom · Hover for details
+    </div>
+    <div id="tooltip"></div>
+  </div>
+  <div id="timeline">
+    <button id="tl-play" title="Play / Pause">▶</button>
+    <input type="range" id="tl-slider" min="0" max="0" value="0">
+    <div id="tl-label"></div>
+    <button id="tl-speed" title="Playback speed">1x</button>
+  </div>
+</div>
+
+{{CONFIG_LOADER}}
+{{SCRIPT_LOAD}}
+</body>
+</html>

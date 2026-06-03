@@ -1,0 +1,4 @@
+# custom_japan only needs the terramap bake pipeline — no extra data sources.
+# From the repo root:
+#     pip install -e ".[prepare]"
+#     python examples/custom_japan/custom_japan.py

@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "release_tag": "terrain-v1",
+  "owner_repo": "smnfrs/terramap",
+  "_notes": [
+    "Populated by hand after running scripts/bake_all.py and uploading the",
+    "resulting zips to a GitHub Release tagged 'terrain-v1'.",
+    "",
+    "Each entry maps '<region>-<quality>' to:",
+    "  url               \u2014 GitHub Release asset URL (.zip)",
+    "  sha256            \u2014 sha256 of the zip itself",
+    "  heightmap_sha256  \u2014 sha256 of heightmap.png inside the zip",
+    "  texture_sha256    \u2014 sha256 of texture.png inside the zip",
+    "  height_scale      \u2014 world-unit height of the tallest peak",
+    "  size_bytes        \u2014 uncompressed total (for cache_info()/UX)",
+    "",
+    "Empty entries{} \u2192 all fetches fall back to procedural with a one-line",
+    "warning. Used in the pre-release window while the bake/upload pipeline",
+    "is being run for the first time."
+  ],
+  "entries": {
+    "world-high": {
+      "url": "https://github.com/smnfrs/terramap/releases/download/terrain-v1/world-high.zip",
+      "sha256": "148463da7ed6a145bfacbc527f45c1964d0ab87c60934aabf3537782e8bb0709",
+      "heightmap_sha256": "75712f7ee3fa82a98db731c252381560292cc22e7868d77410fa3008d41922a9",
+      "texture_sha256": "8ea49be2ae99cec4dfd81486b72161491fbd1d550007e238e1603197543adf84",
+      "height_scale": 0.5,
+      "size_bytes": 536060
+    },
+    "world-low": {
+      "url": "https://github.com/smnfrs/terramap/releases/download/terrain-v1/world-low.zip",
+      "sha256": "d108a8b2e2e38e25e2156189b8218c525698c41d178377c73426787a1556a323",
+      "heightmap_sha256": "9e532bec4242856f4334721d8ea8c75397f8b6a19dddd29708bff1e07cd80a9a",
+      "texture_sha256": "03d3ce504780bd83b7f9f66873c6b909b834458cb2b338850753b36db7491e95",
+      "height_scale": 0.5,
+      "size_bytes": 62743
+    },
+    "europe-high": {
+      "url": "https://github.com/smnfrs/terramap/releases/download/terrain-v1/europe-high.zip",
+      "sha256": "8ace40c9bcb36716a12fd8443946ba722c900d6d77c151d173f1e5b639a62d5f",
+      "heightmap_sha256": "cc3d37d09c9227b0cc00fa89b33bc22efd07611c3c62836e6ff6258af095512f",
+      "texture_sha256": "ad13dc1c0a6d58e789d9b532bcea22b6aa6a8e0b6bbb7aeab6548d88ef239d2c",
+      "height_scale": 1.0,
+      "size_bytes": 1841034
+    },
+    "europe-low": {
+      "url": "https://github.com/smnfrs/terramap/releases/download/terrain-v1/europe-low.zip",
+      "sha256": "156cd4805dd64dc4326e1ec67aa829fcec3803171d162904eb6d55943a859493",
+      "heightmap_sha256": "d53c9a7faaf636391f8733133f6fe48ea0dc58f12912aef75ad5734adb3571d3",
+      "texture_sha256": "8521a0d37d23d6d402561dc010d009555e8e1c2cd072541d31aa72f4990b1c08",
+      "height_scale": 1.0,
+      "size_bytes": 214035
+    },
+    "germany-high": {
+      "url": "https://github.com/smnfrs/terramap/releases/download/terrain-v1/germany-high.zip",
+      "sha256": "582b3127433d538cae84cae9b716b1c41b930ed1b0ffa9e4f02ceedc4d327e43",
+      "heightmap_sha256": "fc56935a4e0e9af07fbe675a1691683efa221b4dcc13e964bd99f2304903c1a3",
+      "texture_sha256": "5ee335d1a5357e53e54aa7b1e89bfba6852d210cbeaa505b689b449a2364b072",
+      "height_scale": 0.7,
+      "size_bytes": 1760740
+    },
+    "germany-low": {
+      "url": "https://github.com/smnfrs/terramap/releases/download/terrain-v1/germany-low.zip",
+      "sha256": "8e8c7671edd95ec206aa0ffc4158486a19c80a81ab24cb7a5ff6d0134a4c9d71",
+      "heightmap_sha256": "c2040a2dfbee3b5171c1d3b5eaca33d2d10ae531c4af355a4e1aa4adb9796a57",
+      "texture_sha256": "8cad5848482dad25a0a29d1dc4c9e6db158a8286446d8237a55e958217b2b14c",
+      "height_scale": 0.7,
+      "size_bytes": 245002
+    },
+    "uk-high": {
+      "url": "https://github.com/smnfrs/terramap/releases/download/terrain-v1/uk-high.zip",
+      "sha256": "8f8ecde122bd42d60f981dfb5d605563f9a7d98c8eb8a4ab144397bf54796410",
+      "heightmap_sha256": "d894ab30ae4452f2ed02568af982fa9b94070499c53c01498fe0b5b29078076b",
+      "texture_sha256": "1db25cee57c8bfa30930b0af57dac8d8cb087e7f72529666f6e5ecaecb3356bd",
+      "height_scale": 0.3,
+      "size_bytes": 1470490
+    },
+    "uk-low": {
+      "url": "https://github.com/smnfrs/terramap/releases/download/terrain-v1/uk-low.zip",
+      "sha256": "ad1a3f0b1b7fb843d5f109db2b5e109e5fba7b3e19ce16a424c0262a0f0b3d7f",
+      "heightmap_sha256": "fd2e4d38e8d28a2ec781a19943ec546e583fe918dec9c3e6f56e1ae2aa93a3cc",
+      "texture_sha256": "9d4c18f42cdd7745f4018cfab40d5b07816e97ef0221d6e7aab7c0a98c7c0eaa",
+      "height_scale": 0.3,
+      "size_bytes": 194045
+    },
+    "usa-high": {
+      "url": "https://github.com/smnfrs/terramap/releases/download/terrain-v1/usa-high.zip",
+      "sha256": "5399ef0b88eada9ad63dc78a9ee5abad1cf716802a25686b81a372521164d9b7",
+      "heightmap_sha256": "ef60b0ce376578f1bc246e5c1c55680b3083179ad73ac71eb73e168c4698203b",
+      "texture_sha256": "6064ab3471e7ceca14a117544c116d408e805f4bcbe3d7806e5821ed6f5c5cc9",
+      "height_scale": 1.0,
+      "size_bytes": 1530292
+    },
+    "usa-low": {
+      "url": "https://github.com/smnfrs/terramap/releases/download/terrain-v1/usa-low.zip",
+      "sha256": "a19d055126e4f4e7164a2cacad17024b062167a074b900d1422302b4b96fdf03",
+      "heightmap_sha256": "a3d264d6d58de58304eb82ca0a5c2be0a752784292396bf4cd0bccf19152f8d7",
+      "texture_sha256": "fe4bce4ee50cc154e571c4b8cbe6265a82138adeacb59ef3b0d61ca0e6b1d89f",
+      "height_scale": 1.0,
+      "size_bytes": 153830
+    }
+  }
+}

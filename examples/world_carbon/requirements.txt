@@ -1,0 +1,7 @@
+# Demo-specific data dependencies for world_carbon.
+# The terramap package itself is required separately:
+#     pip install -e .          # from the repo root
+#     pip install -r examples/world_carbon/requirements.txt
+pandas>=1.5
+geopandas
+openpyxl
