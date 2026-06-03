@@ -1,5 +1,5 @@
 """
-TerraMap — Strategy-game-style 3D data visualization on topographical maps.
+TerraMap — Interactive 3D data visualization on topographical maps.
 
     from terramap import Map, PointLayer, Cylinder, Scale
     m = Map(region="europe", style="strategy-dark")

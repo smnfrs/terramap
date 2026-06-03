@@ -1,6 +1,6 @@
 # TerraMap
 
-**Strategy-game-style 3D data visualisation on topographical maps.**
+**Interactive 3D data visualisation on topographical maps.**
 
 TerraMap turns a table of coordinates into an interactive 3D map you can
 orbit, zoom and scrub through time. You write a few lines of Python;

@@ -6,7 +6,7 @@ tool-specific conventions point at one source of truth.
 
 ## TerraMap
 
-Strategy-game-style 3D data visualisation on topographical maps. Python
+Interactive 3D data visualisation on topographical maps. Python
 package that emits Three.js scenes; output is either a single
 self-contained HTML or a deployable static folder.
 
